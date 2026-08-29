@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consumer Rewards Portal | Select Your Number</title>
+    <style>
+        :root {
+            --bg-dark: #12072b;
+            --card-bg: rgba(30, 11, 60, 0.75);
+            --border-purple: rgba(168, 85, 247, 0.3);
+            --accent-gold: #fbbf24;
+            --accent-purple: #9333ea;
+            --glow-cyan: #06b6d4;
+            --text-light: #f9fafb;
+            --text-muted: #c084fc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            overflow-x: hidden;
+        }
+
+        /* 1. ANIMATED BACKGROUND GRADIENT */
+        .bg-gradient {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #180936, #090317, #2c0b5e, #110324);
+            background-size: 400% 400%;
+            animation: bgShift 12s ease infinite;
+            z-index: -2;
+        }
+
+        @keyframes bgShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Ambient Glowing Spheres */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(90px);
+            z-index: -1;
+            opacity: 0.4;
+            animation: orbFloat 8s infinite alternate ease-in-out;
+        }
+        .orb-1 { top: 10%; left: 10%; width: 260px; height: 260px; background: #a855f7; }
+        .orb-2 { bottom: 10%; right: 10%; width: 300px; height: 300px; background: #4f46e5; }
+
+        @keyframes orbFloat {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-25px); }
+        }
+
+        /* Session Status Bar */
+        .status-bar {
+            width: 100%;
+            background: rgba(15, 6, 32, 0.85);
+            border-bottom: 1px solid var(--border-purple);
+            backdrop-filter: blur(12px);
+            padding: 10px 0;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #d8b4fe;
+            letter-spacing: 0.5px;
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 8px; height: 8px;
+            background-color: #22c55e;
+            border-radius: 50%;
+            margin-right: 6px;
+            box-shadow: 0 0 8px #22c55e;
+            animation: pulseDot 2s infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        /* Container */
+        .container {
+            width: 100%;
+            max-width: 480px;
+            padding: 20px;
+            margin: auto;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-purple);
+            border-radius: 28px;
+            padding: 30px 24px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+            text-align: center;
+        }
+
+        /* 2. ANIMATED & GLOWING TYPOGRAPHY */
+        .brand-header {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #c084fc;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .main-title {
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin-bottom: 6px;
+            color: #ffffff;
+        }
+
+        .title-gold {
+            color: var(--accent-gold);
+            text-shadow: 0 0 15px rgba(251, 191, 36, 0.5);
+            animation: textGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes textGlow {
+            0% { text-shadow: 0 0 10px rgba(251, 191, 36, 0.4); }
+            100% { text-shadow: 0 0 22px rgba(251, 191, 36, 0.9); }
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            color: #e9d5ff;
+            margin-bottom: 20px;
+        }
+
+        /* 4. EXACT HTML/CSS RECREATION OF THE PROVIDED IMAGE CARD */
+        .grid-wrapper {
+            background: rgba(18, 7, 43, 0.6);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .lucky-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .grid-btn {
+            background: rgba(147, 51, 234, 0.25);
+            border: 1px solid rgba(192, 132, 252, 0.3);
+            color: #ffffff;
+            font-size: 1.25rem;
+            font-weight: 800;
+            padding: 16px 0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .grid-btn:hover {
+            background: rgba(168, 85, 247, 0.6);
+            border-color: var(--accent-gold);
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.5);
+        }
+
+        .grid-btn.selected {
+            background: var(--accent-gold);
+            color: #12072b;
+            border-color: #ffffff;
+            box-shadow: 0 0 20px rgba(251, 191, 36, 0.8);
+        }
+
+        .micro-footer {
+            font-size: 0.7rem;
+            color: #a855f7;
+            letter-spacing: 0.5px;
+        }
+
+        /* Interactive Survey Steps */
+        .survey-step {
+            display: none;
+        }
+        .survey-step.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Glowing CTA Button */
+        .btn-cta {
+            display: inline-block;
+            width: 100%;
+            background: linear-gradient(90deg, #9333ea, #a855f7);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 16px;
+            border-radius: 14px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(147, 51, 234, 0.5);
+            transition: all 0.3s ease;
+            animation: ctaPulse 2s infinite alternate;
+        }
+
+        .btn-cta:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 30px rgba(168, 85, 247, 0.8);
+        }
+
+        @keyframes ctaPulse {
+            0% { box-shadow: 0 0 12px rgba(147, 51, 234, 0.4); }
+            100% { box-shadow: 0 0 25px rgba(251, 191, 36, 0.6); }
+        }
+
+        /* Loader */
+        .loader-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .loader-fill {
+            height: 100%; width: 0%;
+            background: linear-gradient(90deg, #9333ea, #fbbf24);
+            transition: width 1.5s ease-in-out;
+        }
+
+        /* 3. FTC DISCLOSURE & FOOTER */
+        .disclosure {
+            font-size: 0.75rem;
+            color: #c084fc;
+            margin-top: 14px;
+            line-height: 1.4;
+        }
+
+        footer {
+            width: 100%;
+            max-width: 750px;
+            padding: 20px;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #7e22ce;
+            line-height: 1.5;
+            border-top: 1px solid rgba(168, 85, 247, 0.1);
+        }
+
+        footer a { color: #a855f7; text-decoration: underline; margin: 0 4px; }
+    </style>
+</head>
+<body>
+
+    <div class="bg-gradient"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <!-- Live Session Status Bar -->
+    <div class="status-bar">
+        <span class="status-dot"></span> Verified US Resident Portal &bull; Status: Offers Active
+    </div>
+
+    <div class="container">
+        <div class="card">
+
+            <!-- Dynamic Header -->
+            <div class="brand-header">MDMEXCLUSIVES</div>
+            <h1 class="main-title">Enter to Win <span class="title-gold">$10,000!</span></h1>
+            <p class="subtitle">Pick your lucky number &bull; 1 winner takes all</p>
+
+            <!-- STEP 1: Interactive Number Picker Grid -->
+            <div id="step-1" class="survey-step active">
+                <div class="grid-wrapper">
+                    <div class="lucky-grid">
+                        <button class="grid-btn" onclick="selectNumber(1)">1</button>
+                        <button class="grid-btn" onclick="selectNumber(2)">2</button>
+                        <button class="grid-btn" onclick="selectNumber(3)">3</button>
+                        <button class="grid-btn" onclick="selectNumber(4)">4</button>
+                        <button class="grid-btn" onclick="selectNumber(5)">5</button>
+                        <button class="grid-btn" onclick="selectNumber(6)">6</button>
+                        <button class="grid-btn" onclick="selectNumber(7)">7</button>
+                        <button class="grid-btn" onclick="selectNumber(8)">8</button>
+                        <button class="grid-btn" onclick="selectNumber(9)">9</button>
+                        <button class="grid-btn" onclick="selectNumber(10)">10</button>
+                        <button class="grid-btn" onclick="selectNumber(11)">11</button>
+                        <button class="grid-btn" onclick="selectNumber(12)">12</button>
+                        <button class="grid-btn" onclick="selectNumber(13)">13</button>
+                        <button class="grid-btn" onclick="selectNumber(14)">14</button>
+                        <button class="grid-btn" onclick="selectNumber(15)">15</button>
+                        <button class="grid-btn" onclick="selectNumber(16)">16</button>
+                    </div>
+                    <div class="micro-footer">Free to enter &bull; No purchase necessary</div>
+                </div>
+            </div>
+
+            <!-- STEP 2: Device Verification -->
+            <div id="step-2" class="survey-step">
+                <p style="font-size: 0.95rem; margin-bottom: 15px; color: #f3e8ff; font-weight: 600;">Select your device type to proceed:</p>
+                <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px;">
+                    <button class="grid-btn" style="padding: 12px; font-size: 0.95rem;" onclick="processValidation()">Mobile Phone</button>
+                    <button class="grid-btn" style="padding: 12px; font-size: 0.95rem;" onclick="processValidation()">Desktop / Laptop</button>
+                </div>
+            </div>
+
+            <!-- STEP 3: Animated Loader -->
+            <div id="step-loading" class="survey-step">
+                <h2 style="font-size: 1.2rem; color: #fff;">Registering Selection...</h2>
+                <div class="loader-bar">
+                    <div id="progress" class="loader-fill"></div>
+                </div>
+                <p style="font-size: 0.8rem; color: #c084fc;">Matching lucky entry with available deals...</p>
+            </div>
+
+            <!-- STEP 4: Compliant Final CTA -->
+            <div id="step-final" class="survey-step">
+                <h2 style="font-size: 1.3rem; color: #fff; margin-bottom: 6px;">Selection Saved!</h2>
+                <p style="font-size: 0.85rem; color: #e9d5ff; margin-bottom: 18px;">Complete Market Research Survey &amp; Required Deals to Qualify</p>
+
+                <!-- Embedded CPAGrip Tracking URL -->
+                <a href="https://rileymarker.com/show.php?l=0&amp;u=2551351&amp;id=75006&amp;tracking_id=siyam" class="btn-cta">
+                    Continue to Required Deals
+                </a>
+
+                <p class="disclosure">
+                    Requires completion of specified partner deals to qualify for rewards.
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- FTC & CPAGrip Legal Footer -->
+    <footer>
+        <p>This initiative is an independent market research portal and is not affiliated with or endorsed by any brand mentioned.</p>
+        <p style="margin-top: 6px;">
+            Participation requires fulfilling specified sponsor requirements. No monetary reward is granted without complete verification.
+        </p>
+        <p style="margin-top: 10px;">
+            <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a> | <a href="#">Program Disclosures</a>
+        </p>
+    </footer>
+
+    <script>
+        function nextStep(step) {
+            document.querySelectorAll('.survey-step').forEach(s => s.classList.remove('active'));
+            document.getElementById('step-' + step).classList.add('active');
+        }
+
+        function selectNumber(num) {
+            nextStep(2);
+        }
+
+        function processValidation() {
+            nextStep('loading');
+            const fill = document.getElementById('progress');
+            setTimeout(() => { fill.style.width = '100%'; }, 100);
+            setTimeout(() => { nextStep('final'); }, 1600);
+        }
+    </script>
+</body>
+</html>
